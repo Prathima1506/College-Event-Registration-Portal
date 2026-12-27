@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Audisankara college | College Events</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🎓 <span>Audisankara</span>College
+    </div>
+
+
+    <div class="nav-links">
+
+        <button onclick="showPage('home')">
+            Home
+        </button>
+
+        <button onclick="showPage('events')">
+            Events
+        </button>
+
+        <button onclick="openLogin()">
+            Login
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="page">
+
+    <div class="hero">
+
+        <div class="hero-overlay"></div>
+
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                🎉 COLLEGE EVENT REGISTRATION PORTAL
+            </span>
+
+
+            <h1>
+                Your Campus.
+                <span>Your Events.</span>
+                Your Experience.
+            </h1>
+
+
+            <p>
+                Discover college events, select your own seat,
+                register easily and enjoy every campus experience.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <button
+                    class="primary-btn"
+                    onclick="showPage('events')">
+
+                    Explore Events →
+
+                </button>
+
+
+                <button
+                    class="secondary-btn"
+                    onclick="openLogin()">
+
+                    Login
+
+                </button>
+
+            </div>
+
+
+            <div class="hero-stats">
+
+                <div>
+
+                    <strong id="totalEvents">
+                        0
+                    </strong>
+
+                    <span>
+                        Events
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        1000+
+                    </strong>
+
+                    <span>
+                        Students
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        50+
+                    </strong>
+
+                    <span>
+                        Clubs
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FEATURES -->
+
+    <div class="section-title">
+
+        <span>
+            WHY CAMPUSCONNECT?
+        </span>
+
+        <h2>
+            Everything your college needs
+        </h2>
+
+        <p>
+            A simple platform for students and organisers
+            to manage college events.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📅
+            </div>
+
+            <h3>
+                Discover Events
+            </h3>
+
+            <p>
+                Find technical, cultural, sports,
+                workshops and other college events.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🪑
+            </div>
+
+            <h3>
+                Choose Your Seat
+            </h3>
+
+            <p>
+                Select your preferred available seat
+                while registering.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🎫
+            </div>
+
+            <h3>
+                Digital Ticket
+            </h3>
+
+            <p>
+                Get a registration confirmation with
+                your unique seat number.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                👥
+            </div>
+
+            <h3>
+                Easy Management
+            </h3>
+
+            <p>
+                Organisers can easily view participants
+                and their selected seats.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= EVENTS ================= -->
+
+<section id="events" class="page hidden events-page">
+
+    <div class="events-overlay"></div>
+
+
+    <div class="events-content">
+
+
+        <div class="page-heading">
+
+            <span>
+                DISCOVER YOUR NEXT EXPERIENCE
+            </span>
+
+            <h2>
+                Upcoming College Events
+            </h2>
+
+            <p>
+                Choose an event, select your seat and register.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search events..."
+                oninput="displayEvents()">
+
+
+            <select
+                id="categoryFilter"
+                onchange="displayEvents()">
+
+                <option value="all">
+                    All Categories
+                </option>
+
+                <option value="Technical">
+                    Technical
+                </option>
+
+                <option value="Cultural">
+                    Cultural
+                </option>
+
+                <option value="Sports">
+                    Sports
+                </option>
+
+                <option value="Workshop">
+                    Workshop
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="eventContainer"
+            class="event-grid">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LOGIN ================= -->
+
+<section id="login" class="page hidden">
+
+    <div class="login-wrapper">
+
+
+        <div class="login-picture">
+
+            <div>
+
+                <span>
+                    CAMPUSCONNECT
+                </span>
+
+                <h2>
+                    One portal.
+                    <br>
+                    Every campus event.
+                </h2>
+
+                <p>
+                    Register faster and manage events easier.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="login-card">
+
+            <h2>
+                Welcome 👋
+            </h2>
+
+            <p>
+                Select your account type
+            </p>
+
+
+            <div class="account-types">
+
+                <button
+                    id="studentBtn"
+                    class="account active"
+                    onclick="selectLoginType('student')">
+
+                    👨‍🎓
+                    <span>
+                        Student
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="organiserBtn"
+                    class="account"
+                    onclick="selectLoginType('organiser')">
+
+                    🧑‍💼
+                    <span>
+                        Organiser
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <label>
+                Name
+            </label>
+
+            <input
+                type="text"
+                id="loginName"
+                placeholder="Enter your name">
+
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email">
+
+
+            <!-- ORGANISER PASSWORD -->
+
+            <div id="passwordArea"
+                 class="hidden">
+
+                <label>
+                    Organiser Password
+                </label>
+
+                <input
+                    type="password"
+                    id="organiserPassword"
+                    placeholder="Enter organiser password">
+
+                <small class="password-note">
+                    🔐 Organiser access is restricted.
+                </small>
+
+            </div>
+
+
+            <button
+                class="primary-btn full-btn"
+                onclick="login()">
+
+                Continue →
+
+            </button>
+
+
+            <button
+                class="back-home"
+                onclick="showPage('home')">
+
+                ← Back to Home
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= STUDENT DASHBOARD ================= -->
+
+<section
+    id="studentDashboard"
+    class="page hidden dashboard-page">
+
+
+    <div class="dashboard-top">
+
+        <div>
+
+            <span>
+                STUDENT DASHBOARD
+            </span>
+
+            <h2>
+                Welcome,
+                <strong id="studentName">
+                </strong>
+                👋
+            </h2>
+
+        </div>
+
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+
+
+    <div class="dashboard-stats">
+
+        <div>
+
+            <strong id="registeredCount">
+                0
+            </strong>
+
+            <span>
+                Registered Events
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                🎟️
+            </strong>
+
+            <span>
+                Digital Tickets
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <h3 class="dashboard-heading">
+        My Events
+    </h3>
+
+
+    <div
+        id="studentEvents"
+        class="event-grid dashboard-grid">
+    </div>
+
+</section>
+
+
+
+<!-- ================= ORGANISER DASHBOARD ================= -->
+
+<section
+    id="organiserDashboard"
+    class="page hidden dashboard-page">
+
+
+    <div class="dashboard-top">
+
+        <div>
+
+            <span>
+                ORGANISER DASHBOARD
+            </span>
+
+            <h2>
+                Welcome,
+                <strong id="organiserName">
+                </strong>
+                🧑‍💼
+            </h2>
+
+        </div>
+
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+
+
+    <!-- CREATE EVENT -->
+
+    <div class="create-box">
+
+        <div class="create-title">
+
+            <div>
+
+                <span>
+                    EVENT MANAGEMENT
+                </span>
+
+                <h2>
+                    Create New Event
+                </h2>
+
+            </div>
+
+            <div class="create-icon">
+                ➕
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div>
+
+                <label>
+                    Event Name *
+                </label>
+
+                <input
+                    id="eventName"
+                    type="text"
+                    placeholder="Example: Tech Fest 2026">
+
+            </div>
+
+
+
+            <div>
+
+                <label>
+                    Category *
+                </label>
+
+                <select id="eventCategory">
+
+                    <option value="Technical">
+                        Technical
+                    </option>
+
+                    <option value="Cultural">
+                        Cultural
+                    </option>
+
+                    <option value="Sports">
+                        Sports
+                    </option>
+
+                    <option value="Workshop">
+                        Workshop
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div>
+
+                <label>
+                    Date *
+                </label>
+
+                <input
+                    id="eventDate"
+                    type="date">
+
+            </div>
+
+
+
+            <div>
+
+                <label>
+                    Time *
+                </label>
+
+                <input
+                    id="eventTime"
+                    type="time">
+
+            </div>
+
+
+
+            <div>
+
+                <label>
+                    Venue *
+                </label>
+
+                <input
+                    id="eventVenue"
+                    type="text"
+                    placeholder="College Auditorium">
+
+            </div>
+
+
+
+            <div>
+
+                <label>
+                    Number of Seats *
+                </label>
+
+                <input
+                    id="eventSeats"
+                    type="number"
+                    min="1"
+                    placeholder="100">
+
+            </div>
+
+
+
+            <div class="full-field">
+
+                <label>
+                    Event Image URL
+                </label>
+
+                <input
+                    id="eventImage"
+                    type="text"
+                    placeholder="Paste image URL or leave empty">
+
+            </div>
+
+
+
+            <div class="full-field">
+
+                <label>
+                    Description *
+                </label>
+
+                <textarea
+                    id="eventDescription"
+                    placeholder="Write about your event...">
+                </textarea>
+
+            </div>
+
+        </div>
+
+        <button
+        class="primary-btn"
+        onclick="createNewEvent()">
+    
+        Create Event 🚀
+    
+    </button>
+
+    </div>
+
+
+
+    <!-- MANAGE EVENTS -->
+
+    <h3 class="dashboard-heading">
+        Manage Events
+    </h3>
+
+
+    <div
+        id="organiserEvents"
+        class="event-grid dashboard-grid">
+    </div>
+
+</section>
+
+
+
+<!-- ================= PARTICIPANTS ================= -->
+
+<section
+    id="participants"
+    class="page hidden dashboard-page">
+
+
+    <div class="participant-container">
+
+        <button
+            class="back-button"
+            onclick="showPage('organiserDashboard')">
+
+            ← Back to Dashboard
+
+        </button>
+
+
+        <div class="participant-heading">
+
+            <span>
+                EVENT PARTICIPANTS
+            </span>
+
+            <h2 id="participantEventName">
+            </h2>
+
+            <p>
+                Students and their selected seats
+            </p>
+
+        </div>
+
+
+        <div id="participantList">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= SEAT MODAL ================= -->
+
+<div
+    id="seatModal"
+    class="modal hidden">
+
+
+    <div class="modal-card">
+
+
+        <button
+            class="close-modal"
+            onclick="closeSeatModal()">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-title">
+
+            <span>
+                🎟️ REGISTRATION
+            </span>
+
+            <h2 id="seatEventName">
+            </h2>
+
+            <p>
+                Select your preferred available seat
+            </p>
+
+        </div>
+
+
+        <div class="seat-legend">
+
+            <div>
+                <span class="legend available">
+                </span>
+                Available
+            </div>
+
+            <div>
+                <span class="legend selected">
+                </span>
+                Selected
+            </div>
+
+            <div>
+                <span class="legend occupied">
+                </span>
+                Occupied
+            </div>
+
+        </div>
+
+
+        <div class="stage">
+            🎤 STAGE / SCREEN
+        </div>
+
+
+        <div
+            id="seatGrid"
+            class="seat-grid">
+        </div>
+
+
+        <div class="selected-seat">
+
+            Selected Seat:
+
+            <strong id="selectedSeatText">
+                None
+            </strong>
+
+        </div>
+        <div class="phone-input-group">
+            <label for="studentPhone">Student Phone Number</label>
+            <input
+                type="tel"
+                id="studentPhone"
+                placeholder="Enter 10-digit mobile number"
+                maxlength="10"
+                required
+            >
+        </div>
+
+
+        <button
+            id="confirmSeatButton"
+            class="primary-btn full-btn"
+            onclick="confirmRegistration()"
+            disabled>
+
+            Confirm Registration
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= TICKET MODAL ================= -->
+
+<div
+    id="ticketModal"
+    class="modal hidden">
+
+
+    <div class="ticket">
+
+        <button
+            class="close-modal"
+            onclick="closeTicket()">
+
+            ×
+
+        </button>
+
+
+        <div class="ticket-top">
+
+            <span>
+                🎓 CAMPUSCONNECT
+            </span>
+
+            <h2>
+                Registration Confirmed!
+            </h2>
+
+            <p>
+                Your seat has been successfully reserved.
+            </p>
+
+        </div>
+
+
+        <div class="ticket-event">
+
+            <h3 id="ticketEvent">
+            </h3>
+
+            <p id="ticketDate">
+            </p>
+
+            <p id="ticketVenue">
+            </p>
+
+        </div>
+
+
+        <div class="ticket-seat">
+
+            <span>
+                YOUR SEAT
+            </span>
+
+            <strong id="ticketSeat">
+            </strong>
+
+        </div>
+
+
+        <p class="ticket-thanks">
+            Please show this ticket at the event entrance.
+        </p>
+
+
+        <button
+            class="primary-btn full-btn"
+            onclick="closeTicket()">
+
+            Done ✓
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
